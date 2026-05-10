@@ -1,6 +1,8 @@
 using EventHub.BLL.Services.Interfaces;
 using EventHub.Domain.Entities;
 using EventHub.Domain.Enums;
+using EventHub.BLL.Models;
+using EventHub.Domain.DTOs;
 
 namespace EventHub.BLL.Services.Implementations
 {
@@ -59,6 +61,28 @@ namespace EventHub.BLL.Services.Implementations
             if (@event.Status != EventStatus.Pending)
                 throw new InvalidOperationException("Only pending events can be rejected.");
             await _eventService.RejectEventAsync(eventId);
-        }
+        }    
+       public async Task<DashboardStatsDto> GetDashboardStatsAsync()
+                {
+                    // بننادي على خدمات المستخدمين والإيفنتات عشان نعد الداتا
+            var allUsers = await _userService.GetAllUsersAsync();
+            var allEvents = await _eventService.GetAllEventsAsync();
+
+                 return new DashboardStatsDto
+                    {
+                        TotalUsers = allUsers.Count(),
+                        // تم التعديل لـ ApplyAs و EventOrganizer حسب ملف الـ User بتاعك
+                        TotalOrganizers = allUsers.Count(u => u.ApplyAs == UserRole.EventOrganizer),
+                        TotalEvents = allEvents.Count(),
+                        PendingEvents = allEvents.Count(e => e.Status == EventStatus.Pending)
+                    };
+                }
+
+       public async Task<IEnumerable<User>> GetPendingOrganizersAsync()
+                {
+            var allUsers = await _userService.GetAllUsersAsync();
+             return allUsers.Where(u => u.ApplyAs == UserRole.EventOrganizer && u.Status == AccountStatus.Pending);
+                }    
+                        
     }
 }

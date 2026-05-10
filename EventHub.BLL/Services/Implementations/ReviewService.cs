@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using EventHub.BLL.Services.Interfaces;
 using EventHub.DAL.Repositories.Interfaces;
 using EventHub.Domain.Entities;
@@ -33,6 +37,7 @@ namespace EventHub.BLL.Services.Implementations
         public Task<IEnumerable<Review>> GetByEventAsync(string eventId, CancellationToken cancellationToken = default) =>
             _unitOfWork.Reviews.GetByEventAsync(eventId);
 
+        // ميزة المستخدم العادي: بيمسح تقييمه هو بس
         public async Task DeleteAsync(string id, string userId, CancellationToken cancellationToken = default)
         {
             var review = await _unitOfWork.Reviews.GetByIdAsync(id);
@@ -44,6 +49,19 @@ namespace EventHub.BLL.Services.Implementations
 
             _unitOfWork.Reviews.Remove(review);
             await _unitOfWork.SaveChangesAsync();
+        }
+
+        // ميزة الأدمن الجديدة: بيمسح أي تقييم (دي اللي كانت ناقصة ومطلعة Error)
+        public async Task<bool> DeleteReviewAsync(string reviewId)
+        {
+            var review = await _unitOfWork.Reviews.GetByIdAsync(reviewId);
+            
+            if (review == null) return false;
+
+            _unitOfWork.Reviews.Remove(review);
+            await _unitOfWork.SaveChangesAsync();
+            
+            return true;
         }
     }
 }

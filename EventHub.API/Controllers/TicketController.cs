@@ -65,8 +65,7 @@ namespace EventHub.API.Controllers
         }
 
         [HttpPost("purchase/{eventId}")]
-        [Authorize(Roles = nameof(UserRole.Participant))]
-        public async Task<IActionResult> PurchaseTicket(string eventId)
+       [Authorize(Roles = $"{nameof(UserRole.Admin)}, {nameof(UserRole.Participant)}")]        public async Task<IActionResult> PurchaseTicket(string eventId)
         {
             var participantId = EventManagementAuth.GetUserId(User);
             if (string.IsNullOrEmpty(participantId))

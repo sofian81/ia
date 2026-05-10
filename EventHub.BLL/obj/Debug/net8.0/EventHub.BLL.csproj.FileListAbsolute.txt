@@ -50,3 +50,21 @@ C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.BLL\obj\Debug\net8.0\Ev
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.BLL\obj\Debug\net8.0\refint\EventHub.BLL.dll
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.pdb
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.BLL\obj\Debug\net8.0\ref\EventHub.BLL.dll
+D:\ia project\Event-Hup\EventHub.BLL\bin\Debug\net8.0\EventHub.BLL.deps.json
+D:\ia project\Event-Hup\EventHub.BLL\bin\Debug\net8.0\EventHub.BLL.dll
+D:\ia project\Event-Hup\EventHub.BLL\bin\Debug\net8.0\EventHub.BLL.pdb
+D:\ia project\Event-Hup\EventHub.BLL\bin\Debug\net8.0\EventHub.DAL.dll
+D:\ia project\Event-Hup\EventHub.BLL\bin\Debug\net8.0\EventHub.Domain.dll
+D:\ia project\Event-Hup\EventHub.BLL\bin\Debug\net8.0\EventHub.DAL.pdb
+D:\ia project\Event-Hup\EventHub.BLL\bin\Debug\net8.0\EventHub.Domain.pdb
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.csproj.AssemblyReference.cache
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.GeneratedMSBuildEditorConfig.editorconfig
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.AssemblyInfoInputs.cache
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.AssemblyInfo.cs
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.csproj.CoreCompileInputs.cache
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.sourcelink.json
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.EAC07751.Up2Date
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.dll
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\refint\EventHub.BLL.dll
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\EventHub.BLL.pdb
+D:\ia project\Event-Hup\EventHub.BLL\obj\Debug\net8.0\ref\EventHub.BLL.dll

@@ -7,5 +7,6 @@ namespace EventHub.BLL.Services.Interfaces
         Task<Review> CreateAsync(Review review, CancellationToken cancellationToken = default);
         Task<IEnumerable<Review>> GetByEventAsync(string eventId, CancellationToken cancellationToken = default);
         Task DeleteAsync(string id, string userId, CancellationToken cancellationToken = default);
+        Task<bool> DeleteReviewAsync(string reviewId);
     }
 }

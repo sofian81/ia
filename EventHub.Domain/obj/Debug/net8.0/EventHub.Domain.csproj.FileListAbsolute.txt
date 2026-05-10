@@ -54,3 +54,16 @@ C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.Domain\obj\Debug\net8.0
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.Domain\obj\Debug\net8.0\refint\EventHub.Domain.dll
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.pdb
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.Domain\obj\Debug\net8.0\ref\EventHub.Domain.dll
+D:\ia project\Event-Hup\EventHub.Domain\bin\Debug\net8.0\EventHub.Domain.deps.json
+D:\ia project\Event-Hup\EventHub.Domain\bin\Debug\net8.0\EventHub.Domain.dll
+D:\ia project\Event-Hup\EventHub.Domain\bin\Debug\net8.0\EventHub.Domain.pdb
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.csproj.AssemblyReference.cache
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.AssemblyInfoInputs.cache
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.AssemblyInfo.cs
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.csproj.CoreCompileInputs.cache
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.sourcelink.json
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.dll
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\refint\EventHub.Domain.dll
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\EventHub.Domain.pdb
+D:\ia project\Event-Hup\EventHub.Domain\obj\Debug\net8.0\ref\EventHub.Domain.dll

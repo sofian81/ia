@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using EventHub.BLL.Services.Interfaces;
 using EventHub.BLL.Validation;
+using EventHub.DAL.Repositories.Implementations;
 using EventHub.DAL.Repositories.Interfaces;
 using EventHub.Domain;
 using EventHub.Domain.Entities;
 using EventHub.Domain.Enums;
+using Microsoft.EntityFrameworkCore;
 
 namespace EventHub.BLL.Services.Implementations
 {
@@ -105,5 +107,11 @@ namespace EventHub.BLL.Services.Implementations
             _unitOfWork.Users.Update(user);
             await _unitOfWork.SaveChangesAsync();
         }
+        public async Task<IEnumerable<User>> GetAllOrganizersAsync()
+        {
+            // هنستخدم الميثود اللي زمايلك عاملينها فعلاً وجاهزة للبحث بالرول
+            return await _unitOfWork.Users.GetByRoleAsync(UserRole.EventOrganizer);
+        }
+
     }
 }

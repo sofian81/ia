@@ -1,3 +1,6 @@
+using EventHub.Domain.DTOs;
+using EventHub.Domain.Entities;
+
 namespace EventHub.BLL.Services.Interfaces
 {
     public interface IAdminService
@@ -6,5 +9,7 @@ namespace EventHub.BLL.Services.Interfaces
         Task RejectOrganizerAsync(string userId, CancellationToken cancellationToken = default);
         Task ApproveEventAsync(string eventId, CancellationToken cancellationToken = default);
         Task RejectEventAsync(string eventId, CancellationToken cancellationToken = default);
+        Task<DashboardStatsDto> GetDashboardStatsAsync();
+        Task<IEnumerable<User>> GetPendingOrganizersAsync();
     }
 }

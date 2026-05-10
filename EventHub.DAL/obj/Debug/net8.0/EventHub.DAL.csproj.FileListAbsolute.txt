@@ -76,3 +76,21 @@ C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.DAL\obj\Debug\net8.0\re
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.pdb
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.genruntimeconfig.cache
 C:\Users\DELL\Desktop\event hub final\Event-Hup\EventHub.DAL\obj\Debug\net8.0\ref\EventHub.DAL.dll
+D:\ia project\Event-Hup\EventHub.DAL\bin\Debug\net8.0\EventHub.DAL.deps.json
+D:\ia project\Event-Hup\EventHub.DAL\bin\Debug\net8.0\EventHub.DAL.runtimeconfig.json
+D:\ia project\Event-Hup\EventHub.DAL\bin\Debug\net8.0\EventHub.DAL.dll
+D:\ia project\Event-Hup\EventHub.DAL\bin\Debug\net8.0\EventHub.DAL.pdb
+D:\ia project\Event-Hup\EventHub.DAL\bin\Debug\net8.0\EventHub.Domain.dll
+D:\ia project\Event-Hup\EventHub.DAL\bin\Debug\net8.0\EventHub.Domain.pdb
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.csproj.AssemblyReference.cache
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.AssemblyInfoInputs.cache
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.AssemblyInfo.cs
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.csproj.CoreCompileInputs.cache
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.sourcelink.json
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.940FCA10.Up2Date
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.dll
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\refint\EventHub.DAL.dll
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.pdb
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\EventHub.DAL.genruntimeconfig.cache
+D:\ia project\Event-Hup\EventHub.DAL\obj\Debug\net8.0\ref\EventHub.DAL.dll

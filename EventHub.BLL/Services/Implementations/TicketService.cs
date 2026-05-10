@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using EventHub.BLL.Models;
 using EventHub.BLL.Services.Interfaces;
 using EventHub.DAL.Repositories.Interfaces;
@@ -8,16 +5,19 @@ using EventHub.Domain.Entities;
 using EventHub.Domain.Enums;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using EventHub.BLL.Services.Interfaces;
 
 namespace EventHub.BLL.Services.Implementations
 {
     public class TicketService : ITicketService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IQRCodeService _qrCodeService; // 👈 الوحشتكة بدأت هنا
 
-        public TicketService(IUnitOfWork unitOfWork)
+        public TicketService(IUnitOfWork unitOfWork, IQRCodeService qrCodeService)
         {
             _unitOfWork = unitOfWork;
+            _qrCodeService = qrCodeService;
         }
 
         public async Task<TicketPurchaseResult> PurchaseTicketAsync(string eventId, string participantId)
@@ -28,14 +28,19 @@ namespace EventHub.BLL.Services.Implementations
                 await _unitOfWork.BeginTransactionAsync();
                 try
                 {
+                    // 1. التأكد إن اليوزر ملوش تذكرة قبل كدة
                     var alreadyBooked = await _unitOfWork.Tickets.HasParticipantPurchasedAsync(participantId, eventId);
                     if (alreadyBooked)
                         throw new InvalidOperationException("You already have a ticket for this event.");
 
+                    // 2. جلب بيانات الإيفنت والمشارك (عشان الـ QR يحتاج الاسم)
                     var eventObj = await _unitOfWork.Events.GetByIdAsync(eventId);
-                    if (eventObj == null)
-                        throw new KeyNotFoundException("Event not found.");
+                    var participant = await _unitOfWork.Users.GetByIdAsync(participantId); // 👈 جبنا المشارك
 
+                    if (eventObj == null || participant == null)
+                        throw new KeyNotFoundException("Event or Participant not found.");
+
+                    // 3. شوية Validations على السريع
                     if (eventObj.Status != EventStatus.Approved)
                         throw new InvalidOperationException("Only approved events can be booked.");
 
@@ -45,6 +50,7 @@ namespace EventHub.BLL.Services.Implementations
                     if (eventObj.AvailableTickets < 1)
                         throw new InvalidOperationException("No tickets are available for this event.");
 
+                    // 4. تنفيذ عملية الخصم وإنشاء الطلب
                     eventObj.AvailableTickets -= 1;
 
                     var order = new Order
@@ -56,13 +62,22 @@ namespace EventHub.BLL.Services.Implementations
 
                     var ticket = new Ticket
                     {
+                        Id = Guid.NewGuid().ToString(),
                         EventId = eventId,
                         ParticipantId = participantId,
                         OrderId = order.Id,
-                        PurchasedAt = DateTime.UtcNow,
-                        QrCode = Guid.NewGuid().ToString("N")
+                        PurchasedAt = DateTime.UtcNow
+                        // QrCode لسه هنولده حالا
                     };
 
+                    // 5. 🎯 هنا الـ "بشتكة" الحقيقية: توليد الـ QR Code بالبيانات الفعلية
+                    ticket.QrCode = _qrCodeService.GenerateQRCodeBase64(
+                        ticket.Id, 
+                        $"{participant.FirstName} {participant.LastName}", 
+                        eventObj.Title
+                    );
+
+                    // 6. الحفظ النهائي في الداتابيز
                     await _unitOfWork.Orders.AddAsync(order);
                     await _unitOfWork.Tickets.AddAsync(ticket);
                     await _unitOfWork.SaveChangesAsync();
@@ -76,7 +91,7 @@ namespace EventHub.BLL.Services.Implementations
                         TotalPrice = order.TotalPrice,
                         RemainingAvailableTickets = eventObj.AvailableTickets,
                         TicketId = ticket.Id,
-                        TicketQrCode = ticket.QrCode
+                        TicketQrCode = ticket.QrCode // كدة الـ Base64 هيرجع للـ React
                     };
                 }
                 catch (DbUpdateConcurrencyException) when (attempt < maxRetries)
@@ -98,6 +113,7 @@ namespace EventHub.BLL.Services.Implementations
             throw new InvalidOperationException("Could not complete purchase due to concurrent bookings. Please try again.");
         }
 
+        // --- باقي الميثودز زي ما هي بدون تغيير ---
         private static bool IsUniqueViolation(DbUpdateException ex)
         {
             if (ex.InnerException is SqlException sql)
@@ -106,29 +122,10 @@ namespace EventHub.BLL.Services.Implementations
                    nested.Number is 2627 or 2601;
         }
 
-        public async Task<Ticket?> GetTicketByIdAsync(string ticketId)
-        {
-            return await _unitOfWork.Tickets.GetWithDetailsAsync(ticketId);
-        }
-
-        public async Task<Ticket?> GetTicketByQrCodeAsync(string qrCode)
-        {
-            return await _unitOfWork.Tickets.GetByQrCodeAsync(qrCode);
-        }
-
-        public async Task<IEnumerable<Ticket>> GetTicketsByEventAsync(string eventId)
-        {
-            return await _unitOfWork.Tickets.GetByEventAsync(eventId);
-        }
-
-        public async Task<IEnumerable<Ticket>> GetTicketsByParticipantAsync(string participantId)
-        {
-            return await _unitOfWork.Tickets.GetByParticipantAsync(participantId);
-        }
-
-        public async Task<bool> HasParticipantPurchasedAsync(string participantId, string eventId)
-        {
-            return await _unitOfWork.Tickets.HasParticipantPurchasedAsync(participantId, eventId);
-        }
+        public async Task<Ticket?> GetTicketByIdAsync(string ticketId) => await _unitOfWork.Tickets.GetWithDetailsAsync(ticketId);
+        public async Task<Ticket?> GetTicketByQrCodeAsync(string qrCode) => await _unitOfWork.Tickets.GetByQrCodeAsync(qrCode);
+        public async Task<IEnumerable<Ticket>> GetTicketsByEventAsync(string eventId) => await _unitOfWork.Tickets.GetByEventAsync(eventId);
+        public async Task<IEnumerable<Ticket>> GetTicketsByParticipantAsync(string participantId) => await _unitOfWork.Tickets.GetByParticipantAsync(participantId);
+        public async Task<bool> HasParticipantPurchasedAsync(string participantId, string eventId) => await _unitOfWork.Tickets.HasParticipantPurchasedAsync(participantId, eventId);
     }
 }

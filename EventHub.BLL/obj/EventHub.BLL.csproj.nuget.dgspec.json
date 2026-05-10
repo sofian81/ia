@@ -1,42 +1,36 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.BLL\\EventHub.BLL.csproj": {}
+    "D:\\ia project\\Event-Hup\\EventHub.BLL\\EventHub.BLL.csproj": {}
   },
   "projects": {
-    "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.BLL\\EventHub.BLL.csproj": {
+    "D:\\ia project\\Event-Hup\\EventHub.BLL\\EventHub.BLL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.BLL\\EventHub.BLL.csproj",
+        "projectUniqueName": "D:\\ia project\\Event-Hup\\EventHub.BLL\\EventHub.BLL.csproj",
         "projectName": "EventHub.BLL",
-        "projectPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.BLL\\EventHub.BLL.csproj",
-        "packagesPath": "C:\\Users\\DELL\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.BLL\\obj\\",
+        "projectPath": "D:\\ia project\\Event-Hup\\EventHub.BLL\\EventHub.BLL.csproj",
+        "packagesPath": "C:\\Users\\hp\\.nuget\\packages\\",
+        "outputPath": "D:\\ia project\\Event-Hup\\EventHub.BLL\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\DELL\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\hp\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj": {
-                "projectPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj"
+              "D:\\ia project\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj": {
+                "projectPath": "D:\\ia project\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj"
               },
-              "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj": {
-                "projectPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj"
+              "D:\\ia project\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj": {
+                "projectPath": "D:\\ia project\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj"
               }
             }
           }
@@ -81,6 +75,10 @@
               "target": "Package",
               "version": "[8.14.0, )"
             },
+            "QRCoder": {
+              "target": "Package",
+              "version": "[1.8.0, )"
+            },
             "System.IdentityModel.Tokens.Jwt": {
               "target": "Package",
               "version": "[8.14.0, )"
@@ -97,6 +95,20 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
@@ -106,36 +118,30 @@
         }
       }
     },
-    "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj": {
+    "D:\\ia project\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj",
+        "projectUniqueName": "D:\\ia project\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj",
         "projectName": "EventHub.DAL",
-        "projectPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj",
-        "packagesPath": "C:\\Users\\DELL\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.DAL\\obj\\",
+        "projectPath": "D:\\ia project\\Event-Hup\\EventHub.DAL\\EventHub.DAL.csproj",
+        "packagesPath": "C:\\Users\\hp\\.nuget\\packages\\",
+        "outputPath": "D:\\ia project\\Event-Hup\\EventHub.DAL\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\DELL\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\hp\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj": {
-                "projectPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj"
+              "D:\\ia project\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj": {
+                "projectPath": "D:\\ia project\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj"
               }
             }
           }
@@ -182,6 +188,20 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
@@ -191,28 +211,22 @@
         }
       }
     },
-    "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj": {
+    "D:\\ia project\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj",
+        "projectUniqueName": "D:\\ia project\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj",
         "projectName": "EventHub.Domain",
-        "projectPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj",
-        "packagesPath": "C:\\Users\\DELL\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\DELL\\Desktop\\event hub final\\Event-Hup\\EventHub.Domain\\obj\\",
+        "projectPath": "D:\\ia project\\Event-Hup\\EventHub.Domain\\EventHub.Domain.csproj",
+        "packagesPath": "C:\\Users\\hp\\.nuget\\packages\\",
+        "outputPath": "D:\\ia project\\Event-Hup\\EventHub.Domain\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\DELL\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\hp\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -253,6 +267,20 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.26, 8.0.26]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"

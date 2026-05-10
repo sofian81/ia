@@ -13,10 +13,13 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text.Json.Serialization;
+using EventHub.BLL.Services.Implementations;
+using EventHub.BLL.Services.Interfaces;
+using Microsoft.OpenApi.Models; 
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// --- 1. إعداد الـ Controllers والـ JSON ---
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -24,11 +27,42 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     });
 
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+// --- 2. إعداد Swagger و SignalR ---
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
+// إعداد Swagger مع زرار الـ Authorize وتصحيح الـ ReferenceType 🔐
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "دخل الـ Token بتاعك هنا بس (من غير كلمة Bearer)"
+    });
+
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    // تم التعديل هنا لـ ReferenceType بدلاً من OpenApiType
+                    Type = ReferenceType.SecurityScheme, 
+                    Id = "Bearer"
+                }
+            },
+            new string[] {}
+        }
+    });
+});
+
 builder.Services.AddSignalR();
 
+// --- 3. إعداد الـ JWT Authentication ---
 var jwtSection = builder.Configuration.GetSection(JwtOptions.SectionName);
 var jwtKey = jwtSection["Key"] ?? string.Empty;
 if (jwtKey.Length < 32)
@@ -53,25 +87,34 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
-// Add dependency injection packages
+// --- 4. تسجيل الـ Dependency Injection ---
 builder.Services.AddDAL(builder.Configuration);
 builder.Services.AddBLL(builder.Configuration);
 
+builder.Services.AddScoped<IQRCodeService, QRCodeService>();
+builder.Services.AddScoped<ITicketService, TicketService>();
+
+// --- 5. بناء الـ Application ---
 var app = builder.Build();
 
+// --- 6. تنفيذ الـ Migrations وبيانات الـ Admin التلقائية ---
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.Migrate();
-    if (!db.Users.Any(u => u.Id == SystemAdmin.UserId))
+    var myEmail = "sufian@example.com";
+    
+    // زيادة الـ Timeout لتجنب الـ SQL Timeout Error
+    db.Database.SetCommandTimeout(60); 
+
+    if (!db.Users.Any(u => u.Email == myEmail))
     {
         db.Users.Add(new User
         {
-            Id = SystemAdmin.UserId,
-            FirstName = "Admin",
-            LastName = "User",
-            Email = SystemAdmin.Email,
-            Password = SystemAdmin.SeededPasswordHash,
+            Id = Guid.NewGuid().ToString(),
+            FirstName = "Sufian",
+            LastName = "Admin",
+            Email = myEmail,
+            Password = "3526036", 
             ApplyAs = UserRole.Admin,
             Status = AccountStatus.Approved
         });
@@ -79,7 +122,7 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// Configure the HTTP request pipeline.
+// --- 7. إعداد الـ Middleware Pipeline ---
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -94,4 +137,5 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHub<EventAvailabilityHub>("/hubs/event-availability");
 
+// --- 8. تشغيل التطبيق ---
 app.Run();
