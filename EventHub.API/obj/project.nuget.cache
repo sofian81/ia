@@ -1,12 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "OdnoLh2kvgQ=",
-  "success": true,
+  "dgSpecHash": "LE/EPwUy2kA=",
+  "success": false,
   "projectFilePath": "D:\\ia project\\Event-Hup\\EventHub.API\\EventHub.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\hp\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
-    "C:\\Users\\hp\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\8.0.0\\microsoft.aspnetcore.authentication.jwtbearer.8.0.0.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\6.0.0\\microsoft.bcl.asyncinterfaces.6.0.0.nupkg.sha512",
@@ -60,5 +59,17 @@
     "C:\\Users\\hp\\.nuget\\packages\\system.security.permissions\\6.0.0\\system.security.permissions.6.0.0.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\system.windows.extensions\\6.0.0\\system.windows.extensions.6.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1103",
+      "level": "Error",
+      "message": "Unable to find a stable package BCrypt.Net-Next with version (>= 4.2.1)\r\n  - Found 33 version(s) in nuget.org [ Nearest version: 5.0.0-prerelease.g1003abb019 ]",
+      "projectPath": "D:\\ia project\\Event-Hup\\EventHub.API\\EventHub.API.csproj",
+      "filePath": "D:\\ia project\\Event-Hup\\EventHub.API\\EventHub.API.csproj",
+      "libraryId": "BCrypt.Net-Next",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

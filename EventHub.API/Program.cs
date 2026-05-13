@@ -15,7 +15,8 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text.Json.Serialization;
 using EventHub.BLL.Services.Implementations;
 using EventHub.BLL.Services.Interfaces;
-using Microsoft.OpenApi.Models; 
+using Microsoft.OpenApi.Models;
+using EventHub.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -77,11 +78,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer = jwtSection["Issuer"],
-            ValidAudience = jwtSection["Audience"],
+            ValidIssuer = jwtSection["Issuer"] ?? "EventHub.API",
+            ValidAudience = jwtSection["Audience"] ?? "EventHub.Client",
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
             NameClaimType = JwtRegisteredClaimNames.Sub,
-            RoleClaimType = ClaimTypes.Role
+            RoleClaimType = ClaimTypes.Role,
+            ClockSkew = TimeSpan.FromSeconds(5)
         };
     });
 
@@ -93,32 +95,51 @@ builder.Services.AddBLL(builder.Configuration);
 
 builder.Services.AddScoped<IQRCodeService, QRCodeService>();
 builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.AddScoped<IRealtimeNotifier, SignalRNotifier>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowLocalhost",
+        corsBuilder =>
+        {
+            corsBuilder.WithOrigins("http://localhost:8081", "http://localhost:5173", "http://localhost:3000")
+                   .AllowAnyMethod()
+                   .AllowAnyHeader()
+                   .AllowCredentials()
+                   .WithExposedHeaders("Authorization");
+        });
+
+    if (builder.Environment.IsDevelopment())
+    {
+        options.AddPolicy("AllowAll",
+            devBuilder =>
+            {
+                devBuilder.AllowAnyOrigin()
+                       .AllowAnyMethod()
+                       .AllowAnyHeader();
+            });
+    }
+});
 
 // --- 5. بناء الـ Application ---
 var app = builder.Build();
 
-// --- 6. تنفيذ الـ Migrations وبيانات الـ Admin التلقائية ---
+// --- 6. تنفيذ الـ Database Seeding ---
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    var myEmail = "sufian@example.com";
     
-    // زيادة الـ Timeout لتجنب الـ SQL Timeout Error
-    db.Database.SetCommandTimeout(60); 
-
-    if (!db.Users.Any(u => u.Email == myEmail))
+    try
     {
-        db.Users.Add(new User
-        {
-            Id = Guid.NewGuid().ToString(),
-            FirstName = "Sufian",
-            LastName = "Admin",
-            Email = myEmail,
-            Password = "3526036", 
-            ApplyAs = UserRole.Admin,
-            Status = AccountStatus.Approved
-        });
-        db.SaveChanges();
+        db.Database.SetCommandTimeout(60); 
+        db.Database.EnsureCreated();
+        
+        // Seed the database with initial data
+        await DbInitializer.SeedDatabaseAsync(db);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"--> Database initialization error: {ex.Message}");
     }
 }
 
@@ -127,6 +148,11 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseCors("AllowAll");
+}
+else
+{
+    app.UseCors("AllowLocalhost");
 }
 
 app.UseHttpsRedirection();
@@ -136,6 +162,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapHub<EventAvailabilityHub>("/hubs/event-availability");
+app.MapHub<NotificationHub>("/hubs/notifications");
 
 // --- 8. تشغيل التطبيق ---
 app.Run();

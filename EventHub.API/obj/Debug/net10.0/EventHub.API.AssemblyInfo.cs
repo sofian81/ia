@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EventHub.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d7951041ea6a6ce7f1d6f894f3aae3ca0fc84c96")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4d36a79de2aff590d106ccc12498ef47f9e9b29f")]
 [assembly: System.Reflection.AssemblyProductAttribute("EventHub.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EventHub.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

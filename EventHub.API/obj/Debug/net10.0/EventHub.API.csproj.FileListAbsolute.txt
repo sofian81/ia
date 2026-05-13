@@ -184,7 +184,7 @@ D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\EventHub.API.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\EventHub.API.pdb
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Azure.Core.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Azure.Identity.dll
-D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\BCrypt.Net-Next.dll
+D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\BCrypt-Net-Next.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Humanizer.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
@@ -211,6 +211,7 @@ D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Microsoft.OpenApi.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Microsoft.SqlServer.Server.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Microsoft.Win32.SystemEvents.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Mono.TextTemplating.dll
+D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\QRCoder.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
@@ -323,4 +324,3 @@ D:\ia project\Event-Hup\EventHub.API\obj\Debug\net10.0\refint\EventHub.API.dll
 D:\ia project\Event-Hup\EventHub.API\obj\Debug\net10.0\EventHub.API.pdb
 D:\ia project\Event-Hup\EventHub.API\obj\Debug\net10.0\EventHub.API.genruntimeconfig.cache
 D:\ia project\Event-Hup\EventHub.API\obj\Debug\net10.0\ref\EventHub.API.dll
-D:\ia project\Event-Hup\EventHub.API\bin\Debug\net10.0\QRCoder.dll

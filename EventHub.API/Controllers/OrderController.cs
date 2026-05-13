@@ -3,6 +3,8 @@ using EventHub.BLL.Services.Interfaces;
 using EventHub.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+
 
 namespace EventHub.API.Controllers
 {
@@ -65,6 +67,16 @@ namespace EventHub.API.Controllers
 
             var orders = await _orderService.GetByEventAsync(eventId);
             return Ok(orders);
+        }
+                [HttpDelete("{orderId}")]
+        [Authorize]
+        public async Task<IActionResult> CancelOrder(string orderId)
+        {
+            var participantId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (participantId is null) return Unauthorized();
+
+            await _orderService.CancelOrderAsync(orderId, participantId);
+            return NoContent();
         }
     }
 }

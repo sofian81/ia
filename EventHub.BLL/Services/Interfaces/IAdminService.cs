@@ -11,5 +11,6 @@ namespace EventHub.BLL.Services.Interfaces
         Task RejectEventAsync(string eventId, CancellationToken cancellationToken = default);
         Task<DashboardStatsDto> GetDashboardStatsAsync();
         Task<IEnumerable<User>> GetPendingOrganizersAsync();
+        Task<IEnumerable<User>> GetAllOrganizersAsync();
     }
 }

@@ -83,6 +83,11 @@ namespace EventHub.BLL.Services.Implementations
             var allUsers = await _userService.GetAllUsersAsync();
              return allUsers.Where(u => u.ApplyAs == UserRole.EventOrganizer && u.Status == AccountStatus.Pending);
                 }    
+
+        public async Task<IEnumerable<User>> GetAllOrganizersAsync()
+                {
+                    return await _userService.GetAllOrganizersAsync();
+                }
                         
     }
 }

@@ -6,6 +6,7 @@ using EventHub.Domain.Entities;
 using EventHub.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace EventHub.API.Controllers
 {
@@ -218,6 +219,19 @@ namespace EventHub.API.Controllers
             {
                 return BadRequest(ex.Message);
             }
+        }
+        [HttpGet("{eventId}/organizer-analytics")]
+
+        [Authorize]
+        public async Task<IActionResult> GetOrganizerEventAnalytics(string eventId)
+        {
+            var organizerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (organizerId is null) return Unauthorized();
+
+            var analytics = await _eventService.GetEventAnalyticsForOrganizerAsync(organizerId, eventId);
+            if (analytics is null) return NotFound();
+
+            return Ok(analytics);
         }
     }
 }

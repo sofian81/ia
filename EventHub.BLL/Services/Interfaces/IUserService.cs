@@ -21,5 +21,6 @@ namespace EventHub.BLL.Services.Interfaces
         Task RejectOrganizerAsync(string userId);
 
         Task<IEnumerable<User>> GetAllOrganizersAsync();
+        Task<User?> GetCurrentUserAsync(string userId);
     }
 }

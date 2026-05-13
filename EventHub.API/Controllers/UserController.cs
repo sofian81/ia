@@ -1,6 +1,8 @@
 using EventHub.BLL.Services.Interfaces;
 using EventHub.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace EventHub.API.Controllers
 {
@@ -87,6 +89,18 @@ namespace EventHub.API.Controllers
             {
                 return BadRequest(ex.Message);
             }
+        }
+        [HttpGet("me")]
+        [Authorize]
+        public async Task<IActionResult> GetMe()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId is null) return Unauthorized();
+
+            var user = await _userService.GetCurrentUserAsync(userId);
+            if (user is null) return NotFound();
+
+            return Ok(user);
         }
     }
 }

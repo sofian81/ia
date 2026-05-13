@@ -13,10 +13,12 @@ namespace EventHub.API.Controllers
     public class AdminController : ControllerBase
     {
         private readonly IAdminService _adminService;
+        private readonly IReviewService _reviewService;
 
-        public AdminController(IAdminService adminService)
+        public AdminController(IAdminService adminService, IReviewService reviewService)
         {
-            _adminService = adminService;
+            _adminService  = adminService;
+            _reviewService = reviewService;
         }
 
         [HttpPost("organizers/{id}/approve")]
@@ -27,14 +29,8 @@ namespace EventHub.API.Controllers
                 await _adminService.ApproveOrganizerAsync(id);
                 return NoContent();
             }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            catch (KeyNotFoundException) { return NotFound(); }
+            catch (InvalidOperationException ex) { return BadRequest(ex.Message); }
         }
 
         [HttpPost("organizers/{id}/reject")]
@@ -45,14 +41,8 @@ namespace EventHub.API.Controllers
                 await _adminService.RejectOrganizerAsync(id);
                 return NoContent();
             }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            catch (KeyNotFoundException) { return NotFound(); }
+            catch (InvalidOperationException ex) { return BadRequest(ex.Message); }
         }
 
         [HttpPost("events/{id}/approve")]
@@ -63,14 +53,8 @@ namespace EventHub.API.Controllers
                 await _adminService.ApproveEventAsync(id);
                 return NoContent();
             }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            catch (KeyNotFoundException) { return NotFound(); }
+            catch (InvalidOperationException ex) { return BadRequest(ex.Message); }
         }
 
         [HttpPost("events/{id}/reject")]
@@ -81,15 +65,10 @@ namespace EventHub.API.Controllers
                 await _adminService.RejectEventAsync(id);
                 return NoContent();
             }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            catch (KeyNotFoundException) { return NotFound(); }
+            catch (InvalidOperationException ex) { return BadRequest(ex.Message); }
         }
+
         [HttpGet("dashboard-stats")]
         public async Task<ActionResult<DashboardStatsDto>> GetDashboardStats()
         {
@@ -98,39 +77,29 @@ namespace EventHub.API.Controllers
                 var stats = await _adminService.GetDashboardStatsAsync();
                 return Ok(stats);
             }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            catch (Exception ex) { return BadRequest(ex.Message); }
         }
+
         [HttpGet("organizers/pending")]
         public async Task<ActionResult<IEnumerable<User>>> GetPendingOrganizers()
         {
             var organizers = await _adminService.GetPendingOrganizersAsync();
             return Ok(organizers);
         }
+
         [HttpGet("organizers")]
         public async Task<IActionResult> GetAllOrganizers()
         {
-            var allUsers = await _adminService.GetPendingOrganizersAsync(); // إحنا هنعمل وحدة جديدة في الـ AdminService تنادي على الـ UserService
-            return Ok(allUsers);
+            var organizers = await _adminService.GetAllOrganizersAsync();
+            return Ok(organizers);
         }
-        private readonly IAdminService _AdminService;
-        private readonly IReviewService _reviewService; // 👈 زود السطر ده
 
-        public AdminController(IAdminService adminService, IReviewService reviewService) // 👈 زودها هنا كمان
-        {
-            _adminService = adminService;
-            _reviewService = reviewService; // 👈 وزود السطر ده
-        }
         [HttpDelete("reviews/{id}")]
         public async Task<IActionResult> DeleteReview(string id)
         {
             var deleted = await _reviewService.DeleteReviewAsync(id);
             if (!deleted) return NotFound("التقييم غير موجود");
-            return NoContent(); 
+            return NoContent();
         }
-        
-
     }
 }

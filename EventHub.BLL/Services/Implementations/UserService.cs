@@ -112,6 +112,11 @@ namespace EventHub.BLL.Services.Implementations
             // هنستخدم الميثود اللي زمايلك عاملينها فعلاً وجاهزة للبحث بالرول
             return await _unitOfWork.Users.GetByRoleAsync(UserRole.EventOrganizer);
         }
+        public async Task<User?> GetCurrentUserAsync(string userId)
+        {
+            return await _unitOfWork.Users.GetWithDetailsAsync(userId);
+        }
+
 
     }
 }

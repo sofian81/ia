@@ -5,7 +5,6 @@ using EventHub.Domain.Entities;
 using EventHub.Domain.Enums;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using EventHub.BLL.Services.Interfaces;
 
 namespace EventHub.BLL.Services.Implementations
 {

@@ -11,4 +11,5 @@ namespace EventHub.Domain.Analytics
         public decimal TicketUnitPrice { get; set; }
         public decimal TotalRevenue { get; set; }
     }
+
 }
